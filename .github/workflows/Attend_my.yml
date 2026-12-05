@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: HibariX/AutoAttendYuKeTang
           ref: master
@@ -44,7 +44,7 @@ jobs:
     needs: Run1
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: HibariX/AutoAttendYuKeTang
           ref: master
@@ -76,7 +76,7 @@ jobs:
     needs: Run2
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: HibariX/AutoAttendYuKeTang
           ref: master
