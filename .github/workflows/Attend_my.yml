@@ -30,8 +30,10 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-${{ env.cache-name }}-${{ hashFiles('yarn.lock') }}
 
-      - name: Install dependencies
+     - name: Install dependencies
         run: |
+          sed -i '/^  resolved /d' yarn.lock
+          yarn config set strict-ssl false
           yarn config set registry https://registry.npmmirror.com
           yarn install --network-timeout 100000
 
@@ -40,7 +42,7 @@ jobs:
         env:
           USER_INFO: ${{ secrets.USER_INFO }}
           PUSH_KEY: ${{ secrets.PUSH_KEY }}
-          BARK_ID: ${{ secrets.BARK_ID }}
+          
   Run2:
     runs-on: ubuntu-latest
     needs: Run1
