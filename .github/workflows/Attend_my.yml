@@ -3,13 +3,13 @@ name: Attend_my
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 23 * * *'
+    - cron: '*/15 0-13 * * 1-5'
   repository_dispatch:
     types: joy
 
 jobs:
   Run1:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v2
